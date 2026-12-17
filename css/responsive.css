@@ -1,0 +1,329 @@
+/* Mobile-first responsive adjustments */
+@media (max-width: 359.98px) {
+  .site-container {
+    width: min(100% - 24px, var(--container));
+  }
+
+  .brand__mark {
+    width: 42px;
+    height: 42px;
+    flex-basis: 42px;
+  }
+
+  .brand__mark img {
+    width: 35px;
+  }
+
+  .hero__shell {
+    padding-inline: 17px;
+  }
+
+  .hero h1 {
+    font-size: 2.12rem;
+  }
+
+  .hero__actions .button,
+  .cta-panel__actions .button,
+  .order-guide__actions .button {
+    width: 100%;
+  }
+
+  .cart-item {
+    grid-template-columns: 66px minmax(0, 1fr);
+    gap: 10px;
+    padding: 10px;
+  }
+
+  .cart-item > img {
+    width: 66px;
+    height: 66px;
+  }
+
+  .cart-item__heading .icon-text-button {
+    padding-inline: 4px;
+  }
+
+  .cart-item__footer {
+    align-items: flex-end;
+    flex-direction: column-reverse;
+  }
+}
+
+@media (min-width: 420px) {
+  .brand__copy small {
+    display: block;
+  }
+
+  .hero-note {
+    display: block;
+  }
+}
+
+@media (min-width: 576px) {
+  .site-container {
+    width: min(100% - 48px, var(--container));
+  }
+
+  .feature-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .order-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .product-card__body {
+    padding: 12px;
+  }
+
+  .product-card__topline h3 {
+    font-size: 0.93rem;
+  }
+
+  .hero__actions .button {
+    min-width: 178px;
+  }
+
+  .form-grid--two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .form-field--full {
+    grid-column: 1 / -1;
+  }
+
+  .site-footer__main {
+    grid-template-columns: minmax(0, 1.25fr) minmax(160px, 0.75fr);
+  }
+
+  .site-footer__contact {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 768px) {
+  .hero__shell {
+    grid-template-columns: minmax(0, 1.1fr) minmax(290px, 0.9fr);
+    min-height: 570px;
+    gap: 22px;
+  }
+
+  .hero__visual {
+    min-height: 420px;
+  }
+
+  .hero h1 {
+    font-size: clamp(3.25rem, 6.4vw, 4.4rem);
+  }
+
+  .feature-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .cta-panel {
+    grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
+  }
+
+  .menu-panel {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  }
+
+  .halal-panel {
+    grid-template-columns: minmax(0, 1.1fr) minmax(260px, 0.9fr);
+    gap: clamp(24px, 4vw, 48px);
+  }
+
+  .halal-panel__content {
+    padding-left: clamp(0px, 2vw, 20px);
+  }
+
+  .menu-panel__copy {
+    padding-right: 18px;
+  }
+
+  .cta-panel {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .cta-panel__image {
+    display: block;
+    width: min(260px, 26vw);
+  }
+
+  .catalog-toolbar {
+    grid-template-columns: minmax(280px, 560px) auto;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .cart-item {
+    grid-template-columns: 104px minmax(0, 1fr);
+    padding: 16px;
+  }
+
+  .cart-item > img {
+    width: 104px;
+    height: 104px;
+  }
+
+  .contact-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  }
+
+  .site-footer__main {
+    grid-template-columns: minmax(0, 1.35fr) minmax(150px, 0.65fr) minmax(230px, 1fr);
+  }
+
+  .site-footer__contact {
+    grid-column: auto;
+  }
+}
+
+@media (min-width: 992px) {
+  :root {
+    --header-height: 82px;
+  }
+
+  body.nav-open {
+    overflow: auto;
+  }
+
+  .nav-toggle {
+    display: none;
+  }
+
+  .nav-menu {
+    position: static;
+    display: flex;
+    max-height: none;
+    flex: 1;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+    overflow: visible;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
+  }
+
+  .nav-links {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .nav-link {
+    min-height: 42px;
+    padding: 8px 13px;
+    font-size: 0.88rem;
+  }
+
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    margin-top: 0;
+    margin-left: 12px;
+  }
+
+  .cart-link {
+    min-height: 44px;
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .product-card__body {
+    padding: 14px;
+  }
+
+  .cart-layout {
+    grid-template-columns: minmax(0, 1.15fr) minmax(350px, 0.85fr);
+  }
+
+  .checkout-panel {
+    position: sticky;
+    top: calc(var(--header-height) + 18px);
+  }
+
+  .site-toast {
+    right: 26px;
+    bottom: 26px;
+    left: auto;
+    margin: 0;
+  }
+}
+
+@media (min-width: 1200px) {
+  .order-steps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .hero__shell {
+    min-height: 620px;
+  }
+
+  .hero h1 {
+    font-size: 5rem;
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .menu-preview__scroll { max-height: 350px; }
+  .menu-search input { font-size: 16px; }
+}
+
+@media (max-width: 575.98px) {
+  .halal-certificate { width: min(100%, 190px); }
+  .halal-panel__media { padding: 52px 18px 20px; }
+  .halal-id { gap: 9px; padding: 12px; }
+  .halal-id__icon { width: 32px; height: 36px; flex-basis: 32px; }
+  .halal-id strong { font-size: 0.78rem; }
+  .menu-stat { padding: 12px; }
+  .menu-stat__icon { display: none; }
+  .menu-stat strong { font-size: 0.78rem; }
+  .menu-preview li { gap: 8px; padding-inline: 5px; }
+  .menu-item__product { gap: 7px; }
+  .menu-item__product img { width: 32px; height: 36px; flex-basis: 32px; border-radius: 8px; }
+  .menu-item__name { font-size: 0.77rem; }
+  .menu-preview li > strong { font-size: 0.74rem; }
+
+  .product-card__body {
+    padding: 8px 10px;
+  }
+
+  .product-card__meta {
+    margin: 4px 0 6px;
+  }
+
+  .product-card__selection {
+    min-height: 16px;
+    margin-top: 3px;
+    line-height: 1.3;
+  }
+}
+
+@media (max-width: 359.98px) {
+  .menu-item__product img { display: none; }
+  .menu-preview__header > div { gap: 7px; }
+  .menu-preview__header h3 { font-size: 0.88rem; }
+  .menu-preview__header > span { padding-inline: 7px; font-size: 0.67rem; }
+  .menu-preview__icon { width: 30px; height: 30px; flex-basis: 30px; }
+}

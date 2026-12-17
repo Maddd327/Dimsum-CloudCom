@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Bayar pesanan Dimsum Busipit dengan QRIS, unggah bukti jika ada, lalu konfirmasi melalui WhatsApp.">
+  <meta name="theme-color" content="#f2f246">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Dimsum Busipit">
+  <meta property="og:title" content="Pembayaran QRIS | Dimsum Busipit">
+  <meta property="og:description" content="Bayar pesanan Dimsum Busipit dengan QRIS, unggah bukti jika ada, lalu konfirmasi melalui WhatsApp.">
+  <meta property="og:image" content="assets/optimized/maskot-busipit.webp">
+  <link rel="icon" href="assets/optimized/favicon.png" type="image/png">
+  <title>Pembayaran QRIS | Dimsum Busipit</title>
+  <link rel="preload" href="assets/fonts/nunito-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/voucher-ui.css">
+  <link rel="stylesheet" href="css/voucher-customer.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/icons.js" defer></script>
+  <script src="js/custom.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/vouchers.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body class="payment-page">
+
+<a class="skip-link" href="#konten-utama">Lewati ke konten utama</a>
+<header class="site-header">
+  <div class="site-container">
+    <nav class="site-nav" aria-label="Navigasi utama">
+      <a class="brand" href="index.html" aria-label="Dimsum Busipit, halaman utama">
+        <span class="brand__mark"><img src="assets/optimized/maskot-busipit.webp" alt="" width="900" height="736"></span>
+        <span class="brand__copy"><strong>Dimsum Busipit</strong><small>Lezat, Halal, dan Praktis</small></span>
+      </a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-controls="site-menu" aria-expanded="false" aria-label="Buka atau tutup menu"><span></span></button>
+      <div class="nav-menu" id="site-menu" data-nav-menu>
+        <ul class="nav-links"><li><a class="nav-link" href="index.html">Beranda</a></li><li><a class="nav-link" href="katalog.html">Belanja</a></li><li><a class="nav-link" href="contact.html">Kontak</a></li></ul>
+        <div class="nav-actions">
+          <a class="cart-link" href="cart.html" data-cart-link aria-label="Buka keranjang belanja"><span data-icon="cart"></span><span>Keranjang</span><span class="cart-count" data-cart-count hidden>0</span></a>
+          <a class="button button--primary" href="katalog.html">Pesan Sekarang</a>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>
+<main id="konten-utama">
+  <section class="site-section payment-section">
+    <div class="site-container">
+      <div class="cart-empty" data-payment-empty hidden><span class="cart-empty__icon" data-icon="bag"></span><h1>Lengkapi pesanan terlebih dahulu</h1><p>Data pembayaran belum tersedia atau sudah berubah. Periksa keranjang dan isi data sebelum lanjut membayar.</p><a class="button button--primary" href="cart.html">Kembali ke Keranjang<span data-icon="arrow-right"></span></a></div>
+      <div data-payment-content hidden>
+        <div class="breadcrumbs"><a href="cart.html">Keranjang</a><span class="breadcrumb-separator" data-icon="chevron"></span><span>Pembayaran QRIS</span></div>
+        <div class="payment-heading"><span class="eyebrow">Pembayaran QRIS</span><h1>Selesaikan pembayaranmu</h1><p>Scan atau simpan QRIS, bayar sesuai nominal, lalu kirim konfirmasi pesanan ke WhatsApp.</p></div>
+        <div class="payment-layout">
+          <section class="payment-card payment-qris" aria-labelledby="qris-title">
+            <div class="payment-qris__brand"><img src="assets/Pembayaran/qris-logo.svg" alt="QRIS" width="128" height="49"><span>Quick Response Code<br>Indonesian Standard</span></div>
+            <div class="payment-card__heading"><div><h2 id="qris-title">Scan QRIS untuk membayar</h2><p>DIMSUM BUSIPIT, KEBOMAS</p></div></div>
+            <a class="payment-qris__image" href="assets/Pembayaran/QRIS.jpeg" target="_blank" rel="noopener noreferrer" aria-label="Buka QRIS Dimsum Busipit dalam ukuran penuh"><img src="assets/Pembayaran/QRIS.jpeg" alt="QRIS pembayaran DIMSUM BUSIPIT, KEBOMAS" width="1134" height="1600" decoding="async"></a>
+            <div class="payment-qris__amount"><span>Nominal pembayaran produk</span><strong data-payment-total></strong></div>
+            <a class="button button--secondary button--full" href="assets/Pembayaran/QRIS.jpeg" download="QRIS-Dimsum-Busipit.jpeg"><span data-icon="download"></span>Simpan QRIS</a>
+            <p class="payment-qris__help">Dari HP yang sama? Simpan QRIS, lalu pilih gambar dari galeri di aplikasi pembayaran. Masukkan nominal di atas dan pastikan nama penerimanya sesuai.</p>
+          </section>
+          <div class="payment-details">
+            <section class="payment-card" aria-labelledby="payment-summary-title">
+              <div class="payment-card__heading"><span class="payment-card__icon" data-icon="bag"></span><div><h2 id="payment-summary-title">Ringkasan pesanan</h2><p data-payment-customer></p></div></div>
+              <ul class="payment-items" data-payment-items></ul>
+              <div class="reseller-summary" data-payment-reseller-summary hidden></div>
+              <div class="payment-total"><span>Total produk yang dibayar</span><strong data-payment-total></strong></div>
+              <p class="payment-shipping" data-payment-shipping></p>
+              <a class="payment-edit" href="cart.html"><span data-icon="chevron-left"></span><span>Ubah data atau pesanan</span></a>
+            </section>
+            <section class="payment-card" aria-labelledby="payment-proof-title">
+              <div class="payment-card__heading"><span class="payment-card__icon" data-icon="upload"></span><div><h2 id="payment-proof-title">Sudah melakukan pembayaran?</h2><p>Kirim konfirmasi dan pesananmu ke penjual.</p></div></div>
+              <form class="form-grid" data-payment-form novalidate>
+                <div class="form-field payment-proof" data-payment-proof-field><label id="payment-proof-title-label" for="payment-proof">Bukti pembayaran <span class="form-optional">(opsional)</span></label><input id="payment-proof" name="paymentProof" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" aria-describedby="payment-proof-help payment-proof-status"><small id="payment-proof-help">Upload bukti jika ada, atau kirim foto langsung di WhatsApp. JPG, PNG, atau WebP maksimal 10 MB.</small><small id="payment-proof-status" data-payment-proof-status role="status" aria-live="polite"></small></div>
+                <button class="button button--primary button--full payment-submit" type="submit" data-checkout-button><span class="payment-submit__icon" data-icon="whatsapp"></span><span class="payment-submit__copy"><strong>Sudah Bayar</strong><small>Lanjut ke WhatsApp</small></span><span class="payment-submit__arrow" data-icon="arrow-right"></span></button>
+                <p class="payment-confirmation-note">Setelah WhatsApp terbuka, kirim pesan pesanan. Penjual akan memeriksa pembayaran dan mengonfirmasi pesananmu.</p>
+              </form>
+            </section>
+          </div>
+        </div>
+      </div>
+      <noscript><p>Aktifkan JavaScript untuk menampilkan nominal dan melanjutkan pembayaran.</p><a href="cart.html">Kembali ke keranjang</a></noscript>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="site-container site-footer__main">
+    <div>
+      <h2>Dimsum Busipit</h2>
+      <p>Beragam pilihan dimsum frozen yang lezat dan praktis. Pemesanan dilakukan melalui keranjang dan dikonfirmasi penjual lewat WhatsApp.</p>
+      <div class="footer-certification">
+        <a class="footer-qr" href="assets/optimized/qrserti.png" target="_blank" rel="noopener noreferrer" aria-label="Buka kode QR sertifikat halal Dimsum Busipit"><img src="assets/optimized/qrserti.png" alt="Kode QR sertifikat halal Dimsum Busipit" width="1700" height="1700" loading="lazy" decoding="async"></a>
+        <div><span class="footer-halal"><span data-icon="shield"></span>Bersertifikat Halal</span><span class="footer-halal-id">ID35110076205490626</span></div>
+      </div>
+    </div>
+    <div>
+      <h3>Navigasi</h3>
+      <div class="footer-links">
+        <a href="index.html">Beranda</a>
+        <a href="katalog.html">Lihat Produk</a>
+        <a href="cart.html">Keranjang</a>
+        <a href="contact.html">Kontak</a>
+      </div>
+    </div>
+    <div class="site-footer__contact">
+      <h3>Hubungi Kami</h3>
+      <div class="footer-links">
+        <a href="https://wa.me/6289672973782?text=Halo%20Dimsum%20Busipit%2C%20saya%20ingin%20bertanya." target="_blank" rel="noopener noreferrer" class="footer-contact-link"><span data-icon="whatsapp"></span><span>WhatsApp · 089672973782</span></a>
+        <a href="https://www.instagram.com/dimsum_busipit/" target="_blank" rel="noopener noreferrer" class="footer-contact-link"><span data-icon="instagram"></span><span>Instagram: @dimsum_busipit</span></a>
+        <a href="https://maps.app.goo.gl/Rtoco3YL4wvKRVAP7" target="_blank" rel="noopener noreferrer" class="footer-contact-link"><span data-icon="map-pin"></span><span>Gresik, Perumahan Green Hill Blok N10 (Rumah Dimsum)</span></a>
+      </div>
+    </div>
+  </div>
+  <div class="site-footer__bottom"><div class="site-container"><p>© <span data-current-year></span> Dimsum Busipit. Pesanan diproses setelah dikonfirmasi melalui WhatsApp.</p></div></div>
+</footer>
+</body></html>

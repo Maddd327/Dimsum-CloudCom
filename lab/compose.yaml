@@ -1,0 +1,115 @@
+name: busipit-lab
+
+x-app-build: &app-build
+  context: ..
+  dockerfile: lab/Dockerfile
+
+x-db-url: &db-url "postgresql://busipit_lab:${BUSIPIT_LAB_DB_PASSWORD:?Jalankan setup-env.mjs}@db:5432/voucher_qa_busipit"
+
+x-app-env: &app-env
+  DATABASE_URL: *db-url
+  VOUCHER_SESSION_SECRET: "${BUSIPIT_LAB_SESSION_SECRET:?Jalankan setup-env.mjs}"
+  VOUCHER_ADMIN_EMAIL: "${BUSIPIT_LAB_ADMIN_EMAIL:?Jalankan setup-env.mjs}"
+  VOUCHER_ADMIN_PASSWORD_HASH: "${BUSIPIT_LAB_ADMIN_HASH:?Jalankan setup-env.mjs}"
+  PROOF_STORAGE_DIR: /app/proofs
+  PORT: "5500"
+
+x-app: &app
+  build: *app-build
+  init: true
+  depends_on:
+    migrate:
+      condition: service_completed_successfully
+  volumes:
+    - proofs:/app/proofs
+  healthcheck:
+    test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:5500/healthz',{signal:AbortSignal.timeout(3000)}).then(r=>{if(!r.ok)process.exitCode=1}).catch(()=>{process.exitCode=1})"]
+    interval: 5s
+    timeout: 4s
+    retries: 10
+  restart: unless-stopped
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: busipit_lab
+      POSTGRES_DB: voucher_qa_busipit
+      POSTGRES_INITDB_ARGS: "--encoding=UTF8 --locale=C"
+      POSTGRES_PASSWORD: "${BUSIPIT_LAB_DB_PASSWORD:?Jalankan setup-env.mjs}"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U busipit_lab -d voucher_qa_busipit"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+    restart: unless-stopped
+
+  migrate:
+    build: *app-build
+    command: ["node", "scripts/voucher-migrate.mjs"]
+    environment:
+      DATABASE_URL: *db-url
+    depends_on:
+      db:
+        condition: service_healthy
+
+  app-a:
+    <<: *app
+    environment:
+      <<: *app-env
+      BUSIPIT_LAB_INSTANCE: app-a
+
+  app-b:
+    <<: *app
+    environment:
+      <<: *app-env
+      BUSIPIT_LAB_INSTANCE: app-b
+
+  worker:
+    build: *app-build
+    init: true
+    command: ["node", "lab/worker.mjs"]
+    environment:
+      DATABASE_URL: *db-url
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+  maintenance:
+    build: *app-build
+    init: true
+    command: ["node", "lab/worker.mjs", "--maintenance"]
+    environment:
+      DATABASE_URL: *db-url
+      PROOF_STORAGE_DIR: /app/proofs
+    volumes:
+      - proofs:/app/proofs
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+  gateway:
+    image: nginx:1.28-alpine
+    ports:
+      - "127.0.0.1:${BUSIPIT_LAB_PORT:-8080}:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      app-a:
+        condition: service_healthy
+      app-b:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/healthz"]
+      interval: 5s
+      timeout: 4s
+      retries: 10
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  proofs:

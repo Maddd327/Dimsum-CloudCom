@@ -1,0 +1,9 @@
+.data/
+dist/
+node_modules/
+.netlify/
+
+# Local and production secrets
+.env
+.env.*
+!.env.example

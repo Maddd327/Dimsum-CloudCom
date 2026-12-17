@@ -1,0 +1,16 @@
+**
+!package.json
+!package-lock.json
+!server.js
+!*.html
+!js/**
+!css/**
+!assets/**
+!fotprod/**
+!backend/**
+!migrations/*.sql
+!scripts/export-voucher-data.mjs
+!scripts/voucher-migrate.mjs
+!lab/worker.mjs
+**/.env*
+**/.xdp*

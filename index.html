@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Dimsum Busipit menyediakan beragam pilihan dimsum frozen bersertifikat halal yang lezat dan praktis. Pesan mudah melalui WhatsApp.">
+  <meta name="theme-color" content="#f2f246">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Dimsum Busipit">
+  <meta property="og:title" content="Dimsum Busipit | Lezat, Halal, dan Praktis">
+  <meta property="og:description" content="Dimsum Busipit menyediakan beragam pilihan dimsum frozen bersertifikat halal yang lezat dan praktis. Pesan mudah melalui WhatsApp.">
+  <meta property="og:image" content="assets/optimized/maskot-busipit.webp">
+  <link rel="icon" href="assets/optimized/favicon.png" type="image/png">
+  <title>Dimsum Busipit | Lezat, Halal, dan Praktis</title>
+  <link rel="preload" href="assets/fonts/nunito-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/voucher-ui.css">
+  <link rel="stylesheet" href="css/voucher-customer.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/icons.js" defer></script>
+  <script src="js/custom.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/vouchers.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body class="home-page">
+
+<a class="skip-link" href="#konten-utama">Lewati ke konten utama</a>
+<header class="site-header">
+  <div class="site-container">
+    <nav class="site-nav" aria-label="Navigasi utama">
+      <a class="brand" href="index.html" aria-label="Dimsum Busipit, halaman utama">
+        <span class="brand__mark"><img src="assets/optimized/maskot-busipit.webp" alt="" width="900" height="736"></span>
+        <span class="brand__copy"><strong>Dimsum Busipit</strong><small>Lezat, Halal, dan Praktis</small></span>
+      </a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-controls="site-menu" aria-expanded="false" aria-label="Buka atau tutup menu"><span></span></button>
+      <div class="nav-menu" id="site-menu" data-nav-menu>
+        <ul class="nav-links"><li><a class="nav-link" href="index.html" aria-current="page">Beranda</a></li><li><a class="nav-link" href="katalog.html">Belanja</a></li><li><a class="nav-link" href="contact.html">Kontak</a></li></ul>
+        <div class="nav-actions">
+          <a class="cart-link" href="cart.html" data-cart-link aria-label="Buka keranjang belanja"><span data-icon="cart"></span><span>Keranjang</span><span class="cart-count" data-cart-count hidden>0</span></a>
+          <a class="button button--primary" href="katalog.html">Pesan Sekarang</a>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>
+<main id="konten-utama">
+  <section class="site-container v-real-wallet-bar"><button class="v-customer-promo" type="button" data-real-wallet><span data-icon="ticket"></span><span><strong>Voucher Saya</strong><small>Cek voucher aktif atau masukkan kode</small></span><span data-icon="chevron"></span></button></section>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="site-container">
+      <div class="hero__shell">
+        <div class="hero__content">
+          <span class="eyebrow"><span data-icon="shield"></span>Telah Bersertifikat Halal</span>
+          <h1 id="hero-title">Dimsum lezat, <span>praktis dipesan.</span></h1>
+          <p class="hero__lead">Dimsum Busipit menyediakan beragam pilihan dimsum frozen bersertifikat halal yang lezat dan praktis. Pilih produk, masukkan ke keranjang, lalu checkout melalui WhatsApp.</p>
+          <div class="hero__actions"><a class="button button--primary" href="katalog.html">Pesan Sekarang <span data-icon="arrow-right"></span></a></div>
+          <ul class="hero__trust"><li><span data-icon="shield"></span>Bersertifikat halal</li><li><span data-icon="snowflake"></span>Produk frozen</li><li><span data-icon="whatsapp"></span>Checkout WhatsApp</li></ul>
+        </div>
+        <div class="hero__visual" aria-label="Maskot Dimsum Busipit">
+          <span class="hero__halo" aria-hidden="true"></span>
+          <img class="hero__mascot" src="assets/optimized/maskot-busipit.webp" alt="Maskot Dimsum Busipit di dalam keranjang bambu" width="900" height="736" fetchpriority="high">
+          <div class="hero-note">Pilih produk favorit, atur jumlah, dan kirim pesanan melalui WhatsApp.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="site-section" id="produk-pilihan" aria-labelledby="featured-title">
+    <div class="site-container">
+      <div class="section-heading section-heading--center reveal-item"><span class="eyebrow">Pilihan untukmu</span><h2 id="featured-title">Pilihan Dimsum Busipit</h2><p>Temukan dimsum favoritmu dari berbagai pilihan rasa.</p></div>
+      <div class="product-grid" data-featured-products></div>
+      <noscript><p>Aktifkan JavaScript untuk melihat produk dan menggunakan keranjang.</p></noscript>
+      <div class="section-action"><a class="button button--dark" href="katalog.html">Lihat Semua Produk</a></div>
+    </div>
+  </section>
+
+  <section class="site-section site-section--soft" aria-labelledby="features-title">
+    <div class="site-container">
+      <div class="section-heading reveal-item"><span class="eyebrow">Kenapa Busipit?</span><h2 id="features-title">Pemesanan lebih sederhana</h2><p>Pilih dimsum favoritmu dan pesan dengan mudah melalui WhatsApp.</p></div>
+      <div class="feature-grid">
+        <article class="feature-card reveal-item"><span class="feature-card__icon" data-icon="shield"></span><h3>Produk berkualitas</h3><p>Pilihan dimsum frozen tersedia dengan harga yang jelas di katalog.</p></article>
+        <article class="feature-card reveal-item"><span class="feature-card__icon" data-icon="grid"></span><h3>Banyak pilihan rasa</h3><p><span data-product-total></span> untuk menemani waktu bersama.</p></article>
+        <article class="feature-card reveal-item"><span class="feature-card__icon" data-icon="cart"></span><h3>Pemesanan mudah</h3><p>Tambahkan produk ke keranjang, atur jumlahnya, lalu checkout melalui WhatsApp.</p></article>
+        <article class="feature-card reveal-item"><span class="feature-card__icon" data-icon="map-pin"></span><h3>Ambil sendiri</h3><p>Pesanan dapat diambil di lokasi Dimsum Busipit di Gresik.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="site-section" aria-labelledby="halal-title">
+    <div class="site-container">
+      <div class="halal-panel reveal-item">
+        <div class="halal-panel__content">
+          <span class="halal-status"><span data-icon="shield"></span>Halal Indonesia</span>
+          <h2 id="halal-title">Dimsum lezat,<br><span>bersertifikat halal.</span></h2>
+          <p>Dimsum favorit untuk dinikmati bersama keluarga. Dimsum Busipit telah memiliki sertifikat halal resmi.</p>
+          <ul class="halal-highlights"><li><span data-icon="check"></span>Bersertifikat halal</li><li><span data-icon="snowflake"></span>Produk frozen</li></ul>
+          <div class="halal-id"><span class="halal-id__icon" data-icon="shield"></span><div><span>Nomor sertifikat</span><strong>ID35110076205490626</strong></div></div>
+          <a class="halal-details-link" href="assets/optimized/sertifikat-halal-busipit-qr.png" target="_blank" rel="noopener noreferrer">Lihat sertifikat<span data-icon="external"></span></a>
+        </div>
+        <div class="halal-panel__media"><span class="halal-panel__ornament" aria-hidden="true"><span data-icon="shield"></span></span><a class="halal-certificate" href="assets/optimized/sertifikat-halal-busipit-qr.png" target="_blank" rel="noopener noreferrer" aria-label="Buka sertifikat halal Dimsum Busipit dalam ukuran penuh"><img src="assets/optimized/sertifikat-halal-busipit-qr.webp" alt="Sertifikat halal Dimsum Busipit, ID35110076205490626" width="941" height="1672" loading="lazy" decoding="async"></a><span class="halal-panel__caption"><span data-icon="external"></span>Ketuk untuk melihat sertifikat</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="site-section site-section--cream" aria-labelledby="menu-title">
+    <div class="site-container">
+      <div class="menu-panel reveal-item">
+        <div class="menu-panel__copy">
+          <span class="eyebrow"><span data-icon="grid"></span>Daftar menu</span><h2 id="menu-title">Banyak rasa,<br>pilih <span>favoritmu.</span></h2><p>Lihat semua menu dan harga, lalu tambahkan pilihanmu ke keranjang.</p>
+          <div class="menu-panel__stats"><div class="menu-stat"><span class="menu-stat__icon" data-icon="bag"></span><div><strong data-product-total></strong><small>Pilihan di katalog</small></div></div><div class="menu-stat"><span class="menu-stat__icon" data-icon="tag"></span><div><strong data-starting-price></strong><small>Harga per pack</small></div></div></div>
+          <div class="menu-panel__bottom"><div><a class="button button--yellow" href="katalog.html">Belanja dari katalog<span data-icon="arrow-right"></span></a><span class="menu-panel__note"><span data-icon="cart"></span>Pilih menu, lalu atur jumlah pack</span></div><img src="assets/optimized/dimsum-cta.webp" alt="" width="900" height="700" loading="lazy" decoding="async"></div>
+        </div>
+        <div class="menu-panel__media menu-preview" data-menu-preview aria-label="Daftar semua produk dan harga"></div>
+      </div>
+    </div>
+  </section>
+
+  
+<section class="site-section site-section--soft" id="faq" aria-labelledby="faq-title">
+  <div class="site-container">
+    <div class="section-heading section-heading--center reveal-item"><span class="eyebrow">Pertanyaan umum</span><h2 id="faq-title">Sebelum memesan</h2><p>Informasi singkat mengenai produk, pengiriman, pembayaran, dan proses pemesanan.</p></div>
+    <div class="faq-list">
+      <details class="faq-item reveal-item"><summary>Apakah dimsum dikirim dalam keadaan frozen?</summary><div class="faq-item__answer">Ya. Produk dikirim dalam kondisi frozen langsung dari freezer agar kualitasnya tetap terjaga.</div></details>
+      <details class="faq-item reveal-item"><summary>Apakah tersedia layanan delivery?</summary><div class="faq-item__answer">Ya. Delivery tersedia untuk seluruh area Gresik. Biaya pengiriman akan dikonfirmasi oleh penjual melalui WhatsApp.</div></details>
+      <details class="faq-item reveal-item"><summary>Apakah pesanan dapat diambil sendiri?</summary><div class="faq-item__answer">Bisa. Pilih opsi Ambil Sendiri ketika melakukan checkout. Pesanan diambil di Gresik, Perumahan Green Hill Blok N10 (Rumah Dimsum).</div></details>
+      <details class="faq-item reveal-item"><summary>Bagaimana metode pembayarannya?</summary><div class="faq-item__answer">Pilih QRIS atau COD saat checkout. Untuk QRIS, kamu akan diarahkan ke halaman pembayaran dengan kode QR dan total produk. Setelah bayar, tekan Sudah Bayar untuk mengirim pesanan ke WhatsApp. Untuk COD, pesanan langsung menuju WhatsApp dan dibayar saat diterima. Ongkir delivery dikonfirmasi terpisah oleh penjual.</div></details>
+      <details class="faq-item reveal-item"><summary>Apakah harus upload bukti sebelum memesan?</summary><div class="faq-item__answer">Bukti pembayaran bersifat opsional. Pada halaman QRIS, upload bukti jika ada; tautannya akan ikut dalam pesan WhatsApp setelah kamu menekan Sudah Bayar. Kamu juga bisa melampirkan foto langsung di chat. Untuk COD, tidak perlu upload bukti.</div></details>
+      <details class="faq-item reveal-item"><summary>Apakah bisa memesan dalam jumlah besar?</summary><div class="faq-item__answer">Bisa. Untuk pemesanan dalam jumlah besar, silakan hubungi penjual melalui WhatsApp agar jumlah dan ketersediaan produk dapat dikonfirmasi.</div></details>
+      <details class="faq-item reveal-item"><summary>Apakah menerima reseller?</summary><div class="faq-item__answer" data-reseller-faq>Pembelian minimal 5 pack, boleh campur produk atau rasa, mendapat potongan Rp3.000 per pack. Potongan Rp2.000 per pack untuk Udang Keju, Bola Keju, Keichak, Tahu Bom, Lumpia Samosa, Pangsit Tenggiri, Pangsit Udang. Harga reseller otomatis dihitung di keranjang dan berlaku untuk QRIS maupun COD.</div></details>
+      <details class="faq-item reveal-item"><summary>Apakah Dimsum Busipit sudah bersertifikat halal?</summary><div class="faq-item__answer">Ya. Dimsum Busipit telah memiliki sertifikat halal resmi dengan nomor ID35110076205490626.</div></details>
+      <details class="faq-item reveal-item"><summary>Apakah pesanan langsung diproses setelah checkout?</summary><div class="faq-item__answer">Belum. Pesanan akan diproses setelah mendapatkan konfirmasi dari penjual melalui WhatsApp.</div></details>
+    </div>
+  </div>
+</section>
+
+  <section class="site-section" id="cara-pesan" aria-labelledby="order-guide-title">
+    <div class="site-container">
+      <div class="order-guide reveal-item">
+        <div class="order-guide__heading"><span class="eyebrow">Cara pesan</span><h2 id="order-guide-title">Dimsum favorit, tinggal empat langkah</h2><p>Pilih dimsum, bayar dengan QRIS atau pilih COD, lalu kirim pesanan ke WhatsApp.</p></div>
+        <ol class="order-steps">
+          <li class="order-step"><span class="order-step__number" aria-hidden="true">01</span><span class="order-step__icon" data-icon="cart"></span><h3>Pilih produk</h3><p>Tambahkan dimsum favorit, pilih rasa jika tersedia, lalu atur jumlah pack di keranjang.</p></li>
+          <li class="order-step"><span class="order-step__number" aria-hidden="true">02</span><span class="order-step__icon" data-icon="bag"></span><h3>Lengkapi data</h3><p>Isi data pelanggan, pilih delivery atau ambil sendiri, lalu pilih metode pembayaran.</p></li>
+          <li class="order-step"><span class="order-step__number" aria-hidden="true">03</span><span class="order-step__icon" data-icon="qr"></span><h3>Pilih cara bayar</h3><p>QRIS: scan kode di halaman pembayaran dan bayar total produk. COD: langsung lanjut ke WhatsApp.</p></li>
+          <li class="order-step"><span class="order-step__number" aria-hidden="true">04</span><span class="order-step__icon" data-icon="whatsapp"></span><h3>Kirim pesanan ke WA</h3><p>Setelah bayar QRIS, tekan Sudah Bayar, lalu kirim pesan di chat. Penjual akan memeriksa pembayaran dan mengonfirmasi pesanan.</p></li>
+        </ol>
+        <div class="order-payment" aria-labelledby="order-payment-title">
+          <span class="order-payment__icon" data-icon="message"></span>
+          <div><h3 id="order-payment-title">Bukti pembayaran boleh menyusul</h3><p>Pada halaman QRIS, upload bukti jika ada atau kirim foto langsung di chat. Tautan bukti yang berhasil diunggah akan ikut dalam pesan WhatsApp. Nominal QRIS hanya total produk; ongkir delivery menyusul lewat WA. Untuk COD, siapkan uang pas sesuai total yang dikonfirmasi penjual.</p><span class="order-payment__formats">JPG, PNG, atau WebP · Maksimal 10 MB · Opsional</span></div>
+        </div>
+        <div class="order-guide__actions"><a class="button button--dark" href="katalog.html">Pilih Dimsum<span data-icon="arrow-right"></span></a><a class="button button--secondary" href="https://wa.me/6289672973782?text=Halo%20Dimsum%20Busipit%2C%20saya%20ingin%20bertanya." target="_blank" rel="noopener noreferrer"><span data-icon="whatsapp"></span>Tanya Penjual</a></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="site-container site-footer__main">
+    <div>
+      <h2>Dimsum Busipit</h2>
+      <p>Beragam pilihan dimsum frozen yang lezat dan praktis. Pemesanan dilakukan melalui keranjang dan dikonfirmasi penjual lewat WhatsApp.</p>
+      <div class="footer-certification">
+        <a class="footer-qr" href="assets/optimized/qrserti.png" target="_blank" rel="noopener noreferrer" aria-label="Buka kode QR sertifikat halal Dimsum Busipit"><img src="assets/optimized/qrserti.png" alt="Kode QR sertifikat halal Dimsum Busipit" width="1700" height="1700" loading="lazy" decoding="async"></a>
+        <div><span class="footer-halal"><span data-icon="shield"></span>Bersertifikat Halal</span><span class="footer-halal-id">ID35110076205490626</span></div>
+      </div>
+    </div>
+    <div>
+      <h3>Navigasi</h3>
+      <div class="footer-links">
+        <a href="index.html">Beranda</a>
+        <a href="katalog.html">Lihat Produk</a>
+        <a href="cart.html">Keranjang</a>
+        <a href="contact.html">Kontak</a>
+      </div>
+    </div>
+    
+    <div class="site-footer__contact">
+      <h3>Hubungi Kami</h3>
+      <div class="footer-links">
+        <a href="https://wa.me/6289672973782?text=Halo%20Dimsum%20Busipit%2C%20saya%20ingin%20bertanya." target="_blank" rel="noopener noreferrer" class="footer-contact-link"><span data-icon="whatsapp"></span><span>WhatsApp · 089672973782</span></a>
+        <a href="https://www.instagram.com/dimsum_busipit/" target="_blank" rel="noopener noreferrer" class="footer-contact-link"><span data-icon="instagram"></span><span>Instagram: @dimsum_busipit</span></a>
+        <a href="https://maps.app.goo.gl/Rtoco3YL4wvKRVAP7" target="_blank" rel="noopener noreferrer" class="footer-contact-link"><span data-icon="map-pin"></span><span>Gresik, Perumahan Green Hill Blok N10 (Rumah Dimsum)</span></a>
+      </div>
+    </div>
+  </div>
+  <div class="site-footer__bottom"><div class="site-container"><p>© <span data-current-year></span> Dimsum Busipit. Pesanan diproses setelah dikonfirmasi melalui WhatsApp.</p></div></div>
+</footer>
+</body>
+</html>

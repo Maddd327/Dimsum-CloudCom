@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#f2f246">
+  <title>Preview Voucher Pelanggan | Dimsum Busipit</title>
+  <link rel="icon" href="assets/optimized/favicon.png">
+  <link rel="preload" href="assets/fonts/nunito-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/voucher-ui.css">
+  <link rel="stylesheet" href="css/voucher-customer.css">
+  <script src="js/icons.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/voucher-ui.js" defer></script>
+</head>
+<body class="v-preview" data-voucher-preview="customer">
+  <a class="skip-link" href="#preview-main">Lewati ke konten utama</a>
+  <div class="v-preview-note"><span><span data-icon="tag"></span>Preview desain · Semua voucher dan pesanan adalah contoh</span><a href="admin-voucher.html">Lihat UI admin <span data-icon="arrow-right"></span></a></div>
+  <header class="v-header"><div class="v-container v-header__inner">
+    <a class="brand" href="index.html"><span class="brand__mark"><img src="assets/optimized/maskot-busipit.webp" alt="" width="900" height="736"></span><span class="brand__copy"><strong>Dimsum Busipit</strong><small>Lezat, Halal, dan Praktis</small></span></a>
+    <button class="v-wallet-button" type="button" data-open-wallet><span data-icon="ticket"></span><span>Voucher Saya</span><b data-wallet-count>3</b></button>
+  </div></header>
+  <main class="v-container v-preview-main" id="preview-main">
+    <div class="v-view-switch" role="group" aria-label="Pilih tampilan untuk ditinjau">
+      <button type="button" data-customer-view="home" aria-pressed="true">Beranda</button>
+      <button type="button" data-customer-view="checkout" aria-pressed="false">Checkout</button>
+      <button type="button" data-customer-view="payment" aria-pressed="false">Pembayaran QRIS</button>
+    </div>
+    <section data-customer-panel="home" aria-labelledby="v-home-title">
+      <div class="v-page-heading"><h1 id="v-home-title">Voucher & promo</h1><p>Pilih promo, simpan, lalu pakai saat checkout.</p></div>
+      <button class="v-customer-promo" type="button" data-open-wallet><span class="v-icon-box" data-icon="ticket"></span><span><strong>Voucher Saya</strong><small><span data-wallet-count>3</span> voucher contoh tersedia</small></span><span class="v-customer-promo__action">Lihat<span data-icon="chevron"></span></span></button>
+      <div class="v-section-title"><h2>Promo ongkir</h2></div>
+      <div class="v-offer-grid" data-home-offers></div>
+      <button class="v-customer-gift" type="button" data-open-gift><span class="v-icon-box v-icon-box--pink" data-icon="gift"></span><span><strong>Kejutan Busipit</strong><small>Lihat contoh popup hadiah</small></span><span data-icon="chevron"></span></button>
+    </section>
+    <section data-customer-panel="checkout" aria-labelledby="v-checkout-title" hidden>
+      <div class="v-page-heading"><span class="v-kicker">Preview checkout</span><h1 id="v-checkout-title">Pesananmu, lebih hemat.</h1><p>Harga produk tetap terlihat; rincian potongan ada di ringkasan.</p></div>
+      <div class="v-checkout-grid">
+        <section class="v-card"><div class="v-section-title"><h2>Daftar pesanan</h2><span class="v-pill">5 pack</span></div><div data-demo-order></div>
+          <div class="v-discount-box"><span class="v-icon-box" data-icon="tag"></span><div><strong>Hemat Rp17.000</strong><p>Voucher untuk 2 pack + harga reseller untuk 3 pack lainnya.</p></div></div>
+          <div class="v-totals"><div><span>Subtotal produk</span><strong>Rp185.000</strong></div><div class="v-saving"><span>Harga reseller · 3 pack</span><strong>−Rp9.000</strong></div><div class="v-saving"><span>Voucher AYAMHEMAT · 2 pack</span><strong>−Rp8.000</strong></div><div><span>Ongkir</span><small>Dikonfirmasi melalui WA</small></div><div class="v-total"><strong>Total produk</strong><strong>Rp168.000</strong></div></div>
+        </section>
+        <section class="v-card"><h2>Data checkout</h2><div class="v-form-grid"><div class="form-field"><label for="demo-name">Nama pelanggan</label><input id="demo-name" value="Pelanggan Busipit" autocomplete="off"></div><div class="form-field"><label for="demo-phone">Nomor WhatsApp</label><input id="demo-phone" type="tel" inputmode="tel" placeholder="08xxxxxxxxxx" autocomplete="off"></div><div class="form-field"><label for="demo-delivery">Pengambilan</label><select id="demo-delivery"><option>Delivery</option><option>Ambil sendiri</option></select></div><div class="form-field"><label for="demo-address">Alamat</label><textarea id="demo-address" placeholder="Alamat lengkap pengiriman" autocomplete="off"></textarea></div></div>
+          <button class="v-checkout-voucher" type="button" data-open-wallet><span class="v-icon-box" data-icon="ticket"></span><span><strong>Pilih voucher</strong><small>Maks. 2 voucher produk + 1 ongkir</small></span><span data-icon="chevron"></span></button>
+          <div class="v-applied"><span data-icon="check"></span><div><strong>AYAMHEMAT</strong><small>Potongan Rp4.000 / pack · berlaku untuk 2 pack Ayam</small></div><span class="v-pill v-pill--green">Contoh</span></div>
+          <div class="form-field"><label for="demo-method">Pembayaran</label><select id="demo-method"><option>QRIS</option><option>COD</option></select></div>
+          <button class="button button--primary button--full" type="button" data-preview-pay>Lihat halaman pembayaran<span data-icon="arrow-right"></span></button><p class="v-fineprint">Preview ini tidak membuat pesanan atau mengirim pesan WhatsApp.</p>
+        </section>
+      </div>
+    </section>
+    <section data-customer-panel="payment" aria-labelledby="v-payment-title" hidden>
+      <div class="v-page-heading"><span class="v-kicker">Preview pembayaran</span><h1 id="v-payment-title">Tinggal bayar, lalu konfirmasi.</h1><p>Total produk sesudah potongan. Ongkir delivery menyusul lewat WhatsApp.</p></div>
+      <div class="v-checkout-grid">
+        <section class="v-card v-demo-qris"><img class="v-qris-logo" src="assets/Pembayaran/qris-logo.svg" alt="QRIS" width="128" height="49"><h2>Scan QRIS untuk membayar</h2><p>DIMSUM BUSIPIT, KEBOMAS</p><div class="v-qr-placeholder" aria-label="Area QRIS pada preview, bukan kode pembayaran"><span data-icon="qr"></span><strong>Area QRIS</strong><small>Kode pembayaran tampil pada halaman asli</small></div><div class="v-pay-amount"><span>Total produk yang dibayar</span><strong>Rp168.000</strong></div></section>
+        <div class="v-stack"><div class="v-hold"><span class="v-icon-box" data-icon="clock"></span><div><strong>Nominal voucher dijaga sementara</strong><p>Selesaikan konfirmasi dalam waktu yang ditampilkan.</p><span class="v-countdown" aria-label="Contoh timer, 4 menit 59 detik"><span>04</span><b>:</b><span>59</span><small>Contoh timer</small></span></div></div>
+          <section class="v-card"><h2>Ringkasan potongan</h2><div class="v-totals"><div><span>Subtotal · 5 pack Ayam</span><strong>Rp185.000</strong></div><div class="v-saving"><span>Reseller · 3 pack</span><strong>−Rp9.000</strong></div><div class="v-saving"><span>AYAMHEMAT · 2 pack</span><strong>−Rp8.000</strong></div><div class="v-total"><strong>Total produk</strong><strong>Rp168.000</strong></div></div><button class="v-outline-button" type="button" data-customer-view="checkout"><span data-icon="chevron-left"></span>Ubah data atau pesanan</button></section>
+          <section class="v-card"><h2>Sudah melakukan pembayaran?</h2><div class="v-upload-demo"><span class="v-icon-box" data-icon="upload"></span><div><strong>Bukti pembayaran <small>(opsional)</small></strong><p>JPG, PNG, WebP · Maksimal 10 MB</p></div><button class="v-outline-button" type="button" data-demo-upload>Pilih foto</button></div><button class="button button--primary button--full v-confirm-button" type="button" data-demo-confirm><span data-icon="whatsapp"></span><span><strong>Sudah Bayar</strong><small>Lanjut ke WhatsApp</small></span><span data-icon="arrow-right"></span></button><p class="v-fineprint">Tombol pada preview hanya menampilkan contoh konfirmasi.</p></section>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="v-preview-footer">Dimsum Busipit <span>·</span> Preview voucher pelanggan <a href="index.html">Kembali ke website<span data-icon="arrow-right"></span></a></footer>
+  <div data-preview-dialogs></div><div class="v-toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

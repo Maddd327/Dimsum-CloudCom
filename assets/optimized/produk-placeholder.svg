@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 620" role="img" aria-labelledby="title">
+  <title id="title">Ilustrasi dimsum Dimsum Busipit</title>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1">
+      <stop stop-color="#fffce5"/>
+      <stop offset="1" stop-color="#f6e9bb"/>
+    </linearGradient>
+  </defs>
+  <rect width="720" height="620" fill="url(#bg)"/>
+  <circle cx="360" cy="286" r="181" fill="#fff" opacity=".58"/>
+  <ellipse cx="360" cy="404" rx="184" ry="42" fill="#b78944" opacity=".18"/>
+  <path d="M199 332c0-85 72-160 161-160s161 75 161 160" fill="#efb76a" stroke="#9c642f" stroke-width="13"/>
+  <path d="M211 331h298l-23 76c-7 26-34 45-64 45H298c-30 0-57-19-64-45z" fill="#d99047" stroke="#9c642f" stroke-width="13"/>
+  <path d="M278 285c4-60 35-96 82-96s78 36 82 96c-9 31-43 55-82 55s-73-24-82-55z" fill="#ffe0a8" stroke="#9c642f" stroke-width="11"/>
+  <path d="M307 262c10 9 22 12 35 9m36 0c13 3 25 0 35-9" fill="none" stroke="#c28e55" stroke-linecap="round" stroke-width="9"/>
+  <path d="M345 195c-27 15-44 39-49 68m79-68c27 15 44 39 49 68" fill="none" stroke="#d6a066" stroke-linecap="round" stroke-width="10"/>
+  <text x="360" y="533" fill="#643c1d" font-family="Arial,sans-serif" font-size="29" font-weight="700" text-anchor="middle">Dimsum Busipit</text>
+  <text x="360" y="571" fill="#775d42" font-family="Arial,sans-serif" font-size="21" text-anchor="middle">Foto produk segera hadir</text>
+</svg>

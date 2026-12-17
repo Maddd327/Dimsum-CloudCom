@@ -1,0 +1,33 @@
+{
+  "name": "dimsum-busipit",
+  "private": true,
+  "scripts": {
+    "build": "node build.js",
+    "start": "node server.js",
+    "test:upload": "node scripts/test-payment-upload.mjs",
+    "test:ui": "node scripts/test-storefront-ui.mjs",
+    "optimize:images": "node scripts/optimize-images.mjs",
+    "test:e2e": "node scripts/run-e2e.mjs",
+    "test:backend": "node --test tests/backend.test.mjs",
+    "check": "node scripts/check-project.mjs",
+    "audit:performance": "node scripts/audit-performance.mjs",
+    "test:vouchers": "node --test --test-concurrency=1 tests/voucher-backtest.test.mjs tests/voucher-security.test.mjs tests/voucher-persistence.test.mjs",
+    "voucher:migrate": "node scripts/voucher-migrate.mjs",
+    "voucher:password": "node scripts/voucher-password.mjs"
+  },
+  "dependencies": {
+    "@netlify/blobs": "11.1.4",
+    "@netlify/functions": "^6.0.2",
+    "pg": "^8.23.1"
+  },
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.5.9",
+    "@playwright/test": "^1.64.0",
+    "axe-core": "^4.14.0",
+    "lighthouse": "^13.5.0",
+    "sharp": "^0.35.5"
+  }
+}

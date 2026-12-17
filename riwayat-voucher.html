@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Lihat voucher yang sudah dipakai dan buka kembali konfirmasi pesanan Dimsum Busipit.">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#f2f246">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Dimsum Busipit">
+  <meta property="og:title" content="Riwayat Voucher | Dimsum Busipit">
+  <meta property="og:description" content="Lihat voucher yang sudah dipakai dan buka kembali konfirmasi pesanan Dimsum Busipit.">
+  <meta property="og:image" content="assets/optimized/maskot-busipit.webp">
+  <link rel="icon" href="assets/optimized/favicon.png" type="image/png">
+  <title>Riwayat Voucher | Dimsum Busipit</title>
+  <link rel="preload" href="assets/fonts/nunito-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/voucher-ui.css">
+  <link rel="stylesheet" href="css/voucher-customer.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/icons.js" defer></script>
+  <script src="js/custom.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/vouchers.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+
+<a class="skip-link" href="#konten-utama">Lewati ke konten utama</a>
+<header class="site-header">
+  <div class="site-container">
+    <nav class="site-nav" aria-label="Navigasi utama">
+      <a class="brand" href="index.html" aria-label="Dimsum Busipit, halaman utama">
+        <span class="brand__mark"><img src="assets/optimized/maskot-busipit.webp" alt="" width="900" height="736"></span>
+        <span class="brand__copy"><strong>Dimsum Busipit</strong><small>Lezat, Halal, dan Praktis</small></span>
+      </a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-controls="site-menu" aria-expanded="false" aria-label="Buka atau tutup menu"><span></span></button>
+      <div class="nav-menu" id="site-menu" data-nav-menu>
+        <ul class="nav-links"><li><a class="nav-link" href="index.html">Beranda</a></li><li><a class="nav-link" href="katalog.html">Belanja</a></li><li><a class="nav-link" href="contact.html">Kontak</a></li></ul>
+        <div class="nav-actions">
+          <a class="cart-link" href="cart.html" data-cart-link aria-label="Buka keranjang belanja"><span data-icon="cart"></span><span>Keranjang</span><span class="cart-count" data-cart-count hidden>0</span></a>
+          <a class="button button--primary" href="katalog.html">Pesan Sekarang</a>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>
+<main id="konten-utama" class="site-container v-history-page">
+  <a class="v-text-button" href="index.html"><span data-icon="chevron-left"></span>Kembali ke beranda</a>
+  <span class="v-kicker">Catatan belanjamu</span>
+  <h1>Riwayat voucher &amp; pesanan</h1>
+  <p class="v-history-intro">Voucher yang sudah dipakai atau kedaluwarsa tersimpan di sini. Kamu juga bisa membuka ulang konfirmasi pesanan.</p>
+  <div class="v-history-toolbar"><button class="v-outline-button" type="button" data-history-retry><span data-icon="clock"></span>Muat ulang</button></div>
+  <p data-history-status role="status" aria-live="polite" hidden></p>
+  <section aria-labelledby="voucher-history-title"><h2 id="voucher-history-title">Voucher sebelumnya</h2><div class="v-wallet-list" data-voucher-history><p>Memuat riwayat…</p></div></section>
+  <section aria-labelledby="order-history-title"><h2 id="order-history-title">Riwayat pesanan</h2><div class="v-history-orders" data-voucher-order-history></div></section>
+</main>
+<footer class="site-footer">
+  <div class="site-container site-footer__main">
+    <div>
+      <h2>Dimsum Busipit</h2>
+      <p>Beragam pilihan dimsum frozen yang lezat dan praktis. Pemesanan dilakukan melalui keranjang dan dikonfirmasi penjual lewat WhatsApp.</p>
+      <div class="footer-certification">
+        <a class="footer-qr" href="assets/optimized/qrserti.png" target="_blank" rel="noopener noreferrer" aria-label="Buka kode QR sertifikat halal Dimsum Busipit"><img src="assets/optimized/qrserti.png" alt="Kode QR sertifikat halal Dimsum Busipit" width="1700" height="1700" loading="lazy" decoding="async"></a>
+        <div><span class="footer-halal"><span data-icon="shield"></span>Bersertifikat Halal</span><span class="footer-halal-id">ID35110076205490626</span></div>
+      </div>
+    </div>
+    <div>
+      <h3>Navigasi</h3>
+      <div class="footer-links">
+        <a href="index.html">Beranda</a>
+        <a href="katalog.html">Lihat Produk</a>
+        <a href="cart.html">Keranjang</a>
+        <a href="contact.html">Kontak</a>
+      </div>
+    </div>
+    <div class="site-footer__contact">
+      <h3>Hubungi Kami</h3>
+      <div class="footer-links">
+        <a href="https://wa.me/6289672973782?text=Halo%20Dimsum%20Busipit%2C%20saya%20ingin%20bertanya." target="_blank" rel="noopener noreferrer" class="footer-contact-link"><span data-icon="whatsapp"></span><span>WhatsApp · 089672973782</span></a>
+        <a href="https://www.instagram.com/dimsum_busipit/" target="_blank" rel="noopener noreferrer" class="footer-contact-link"><span data-icon="instagram"></span><span>Instagram: @dimsum_busipit</span></a>
+        <a href="https://maps.app.goo.gl/Rtoco3YL4wvKRVAP7" target="_blank" rel="noopener noreferrer" class="footer-contact-link"><span data-icon="map-pin"></span><span>Gresik, Perumahan Green Hill Blok N10 (Rumah Dimsum)</span></a>
+      </div>
+    </div>
+  </div>
+  <div class="site-footer__bottom"><div class="site-container"><p>© <span data-current-year></span> Dimsum Busipit. Pesanan diproses setelah dikonfirmasi melalui WhatsApp.</p></div></div>
+</footer>
+</body></html>

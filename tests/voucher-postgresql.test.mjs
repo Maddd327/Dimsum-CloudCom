@@ -1,0 +1,30 @@
+import {test,after} from 'node:test';
+import assert from 'node:assert/strict';
+import {createDatabase} from '../backend/voucher-db.mjs';
+import {createService} from '../backend/voucher-service.mjs';
+const url=process.env.VOUCHER_TEST_DATABASE_URL;
+if(!url||!new URL(url).pathname.startsWith('/voucher_qa_'))throw Error('Set VOUCHER_TEST_DATABASE_URL to a dedicated voucher_qa_ PostgreSQL database.');
+const one=await createDatabase({connectionString:url}),two=await createDatabase({connectionString:url}),a=createService(one),b=createService(two);
+after(async()=>{await one.close();await two.close();});
+test('independent pools publish one random voucher batch and campaign on simultaneous retries',async()=>{
+ const now=Date.now(),voucher={name:'Atomic random builder',type:'pack',scope:'siomay',amount:3000,maxPacks:2,quota:2,durationMs:86400000,start:now-1000,end:now+7*86400000,codeCount:3};
+ const campaign={name:'Atomic weekly surprise',description:'Caption QA',quota:6,periodMs:7*86400000,start:now-1000,end:voucher.end};
+ const results=await Promise.all(Array.from({length:20},(_,i)=>(i%2?a:b).generateCampaign(voucher,campaign,'atomic-builder-'+now)));
+ assert.equal(new Set(results.map(r=>r.campaign.id)).size,1);assert.equal(new Set(results.map(r=>r.issuances.map(v=>v.id).join(','))).size,1);
+ const state=await b.admin();assert.equal(state.campaigns.filter(c=>c.id===results[0].campaign.id).length,1);assert.equal(state.issuances.filter(v=>results[0].campaign.pool.includes(v.id)).length,3);
+});
+test('independent PostgreSQL pools share atomic quota and never overclaim',async()=>{const now=Date.now();const {draft}=await a.draft({name:'Independent pool race',type:'pack',scope:'all',amount:4000,maxPacks:2,quota:1,durationMs:7200000,start:now-1000,end:now+86400000,codeCount:1});const v=(await a.generate([draft.id],'independent-'+now)).issuances[0];const results=await Promise.allSettled(Array.from({length:30},(_,i)=>(i%2?a:b).claim('connection-'+i,v.id)));assert.equal(results.filter(r=>r.status==='fulfilled').length,1);assert.equal((await b.admin()).issuances.find(x=>x.id===v.id).claimed,1);});
+test('independent pools confirm same order once and persist a single message',async()=>{const input={key:'independent-order-'+Date.now(),method:'QRIS',items:[{id:'rasa-ayam',qty:5}],vouchers:[],customer:{customerName:'QA',customerPhone:'08000000000',pickup:'pickup',note:'-'}};const o=(await a.createOrder('pool-owner',input)).order;const results=await Promise.all(Array.from({length:30},(_,i)=>(i%2?a:b).confirm('pool-owner',o.id)));assert.equal(new Set(results.map(r=>r.order.confirmedAt)).size,1);assert.equal(new Set(results.map(r=>r.order.message)).size,1);assert.equal((await b.admin()).audit.filter(x=>x.orderId===o.id&&x.action==='Pesanan dikonfirmasi').length,1);});
+test('independent pools allocate one unclaimed prize and protect it from other browsers',async()=>{
+ const now=Date.now(),d=(await a.draft({name:'Gift pool race',type:'pack',scope:'all',amount:3000,maxPacks:2,quota:1,durationMs:86400000,start:now-1000,end:now+7*86400000,codeCount:1})).draft;
+ const v=(await a.generate([d.id],'gift-pool-'+now)).issuances[0];
+ const c=(await a.campaign({name:'Reserved gift',pool:[v.id],quota:10,probability:1000000,periodMs:7*86400000,start:now-1000,end:v.end})).campaign;
+ const results=await Promise.all(Array.from({length:30},(_,i)=>(i%2?a:b).draw('native-gift-'+i,c.id)));
+ const winners=results.map((r,i)=>({r,i})).filter(x=>x.r.offer);assert.equal(winners.length,1);
+ assert.equal((await b.admin()).issuances.find(x=>x.id===v.id).claimed,0);assert.equal((await b.admin()).issuances.find(x=>x.id===v.id).waitingClaims,1);
+ await assert.rejects(()=>a.claim('not-selected-native',v.id),e=>e.code==='UNAVAILABLE');
+ const owner='native-gift-'+winners[0].i,claims=await Promise.allSettled(Array.from({length:20},(_,i)=>(i%2?a:b).claim(owner,v.id)));
+ assert.equal(claims.filter(r=>r.status==='fulfilled').length,1);
+ const owned=(await b.wallet(owner)).claims.find(c=>c.issuanceId===v.id);assert.equal(owned.expiresAt-owned.claimedAt,86400000);
+ assert.equal((await b.wallet(owner)).gifts.length,0);
+});
